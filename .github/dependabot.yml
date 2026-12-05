@@ -1,0 +1,24 @@
+# Dependabot: one weekly, grouped batch per ecosystem.
+#
+# Version updates arrive once a week (Monday 06:00 America/Denver) as one
+# grouped pull request per ecosystem instead of one per package. Security
+# updates still open as soon as an alert appears, but they are grouped the
+# same way, so an advisory is one pull request per ecosystem.
+version: 2
+updates:
+
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+      time: "06:00"
+      timezone: America/Denver
+    open-pull-requests-limit: 5
+    groups:
+      actions-version-updates:
+        applies-to: version-updates
+        patterns: ["*"]
+      actions-security-updates:
+        applies-to: security-updates
+        patterns: ["*"]
